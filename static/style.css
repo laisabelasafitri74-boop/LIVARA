@@ -1,0 +1,97 @@
+:root{
+  --brown:#78350F;
+  --terracotta:#C16A3B;
+  --terracotta-dark:#A9532D;
+  --beige:#E8D8C3;
+  --cream:#FFF9F0;
+  --ink:#3D2A20;
+  --muted:#8A7668;
+  --line:#E9DED1;
+  --soft:#F5EBDD;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+.top{height:68px;background:var(--brown);border-bottom:1px solid #6B2E0C;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:fixed;top:0;left:0;right:0;z-index:1000}
+.brand{font-weight:800;font-size:22px;letter-spacing:2px;color:var(--cream);text-decoration:none}
+.user{display:flex;align-items:center;gap:16px;color:#F0DFCE;font-size:13px}
+.user form{margin:0}
+.logout{border:1px solid #D89A75;background:#FFF3E8;color:var(--brown);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.logout:hover{background:var(--beige)}
+.layout{display:flex;height:calc(100vh - 68px);margin-top:68px;overflow:hidden}
+aside{width:230px;flex:0 0 230px;background:#F2E6D8;border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column;gap:6px;position:fixed;top:68px;bottom:0;left:0;overflow-y:auto;z-index:900}
+aside a{padding:11px 13px;color:var(--brown);text-decoration:none;border-radius:8px;font-weight:600}
+aside a:hover{background:#E6CBB4;color:#642B10}
+main{flex:1;padding:34px;max-width:1400px;margin:0 auto 0 230px;width:calc(100% - 230px);height:calc(100vh - 68px);overflow-y:auto;overscroll-behavior:contain}
+.heading{margin-bottom:24px}
+.heading h1,h1{margin:4px 0;font-size:30px;color:var(--brown)}
+.heading p,.login p{color:var(--muted);margin-top:5px}
+.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.7px;color:var(--terracotta)}
+.card{background:#FFFEFC;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #5A32100A}
+.card h2{font-size:17px;margin:0 0 18px;color:var(--brown)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.stat{background:#FFFEFC;border:1px solid var(--line);border-radius:13px;padding:20px}
+.stat span{display:block;color:var(--muted);font-size:13px}
+.stat strong{display:block;font-size:30px;color:var(--terracotta);margin-top:8px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 6px;color:var(--brown)}
+input,select{width:100%;padding:11px 12px;border:1px solid #DDCBB9;border-radius:8px;font:inherit;background:#FFFEFC;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #D99A75;outline-offset:1px;border-color:var(--terracotta)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.formgrid button{align-self:end;margin-bottom:2px}
+.primary{background:var(--terracotta);color:#fff;border:0;padding:11px 18px;border-radius:8px;font-weight:600;cursor:pointer}
+.primary:hover{background:var(--terracotta-dark)}
+.linkbutton{display:inline-block;text-decoration:none}
+.danger{background:#FCEBE5;color:#963F2B;border:1px solid #F0CFC1;padding:7px 10px;border-radius:7px;cursor:pointer}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--brown);background:#F7EFE6;font-size:12px}
+tbody tr:hover{background:#FFFAF4}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.flash{padding:12px 15px;border-radius:8px;margin-bottom:15px;background:#F4E5D5;color:var(--brown);border:1px solid #E8D1BA}
+.flash.error{background:#FCEBE5;color:#963F2B;border-color:#F0CFC1}
+.login{max-width:460px;margin:55px auto;padding:32px}
+.login h1{font-size:26px}
+.login form{margin-top:22px}
+.login button{width:100%;margin-top:20px}
+footer{text-align:center;padding:18px;color:#9A8778;font-size:12px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}aside{width:185px;flex-basis:185px}main{margin-left:185px;width:calc(100% - 185px);padding:22px}}
+@media(max-width:600px){body{overflow:auto}.top{padding:0 16px}.layout{display:block;height:auto;min-height:calc(100vh - 68px);margin-top:68px;overflow:visible}aside{position:sticky;top:68px;bottom:auto;left:auto;width:100%;flex-basis:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:10px;z-index:900}aside a{white-space:nowrap}main{margin:0;width:100%;height:auto;min-height:calc(100vh - 120px);overflow:visible;padding:16px}.stats,.formgrid{grid-template-columns:1fr}.user{gap:8px}}
+
+.actions{display:flex;gap:7px;align-items:center}.actions form{margin:0}.edit,.cancel{display:inline-block;text-decoration:none;padding:7px 10px;border-radius:7px;background:#F5EBDD;color:#78350F;border:1px solid #E8D8C3;font-weight:600;font-size:13px}.cancel{align-self:end;text-align:center}.quicklinks{display:flex;gap:10px;flex-wrap:wrap}.bar-chart{height:330px;display:flex;align-items:flex-end;gap:12px;overflow-x:auto;padding:18px 8px 0;border-bottom:1px solid #E9DED1}.bar-item{min-width:75px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.bar{width:34px;min-height:5px;background:#C16A3B;border-radius:7px 7px 0 0}.bar-value{font-size:11px;color:#78350F;font-weight:bold}.bar-label{text-align:center;font-size:10px;color:#8A7668;min-height:34px}.muted{color:#8A7668;font-size:13px}
+
+/* Laporan keuangan: beri ruang lebih pada kartu selisih dan sejajarkan angka */
+.finance-stats{grid-template-columns:1fr 1fr 1.4fr}
+.finance-stats .stat span{min-height:40px}
+@media(max-width:850px){.finance-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.finance-stats{grid-template-columns:1fr}}
+
+
+/* Perapihan khusus halaman login LIVARA */
+body:has(.login-shell){background:linear-gradient(135deg,#FFF9F0 0%,#F5EBDD 100%)}
+.login-shell{min-height:calc(100vh - 145px);display:flex;align-items:center;justify-content:center;padding:34px 18px}
+.login-card{width:100%;max-width:520px;background:#FFFEFC;border:1px solid #E9DED1;border-radius:22px;padding:42px 46px;box-shadow:0 18px 55px rgba(75,43,20,.10);position:relative;overflow:hidden}
+.login-card:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#78350F,#C16A3B)}
+.login-mark{width:48px;height:48px;border-radius:14px;background:#F5EBDD;color:#78350F;display:grid;place-items:center;font-size:23px;font-weight:800;margin-bottom:24px}
+.login-card .eyebrow{font-size:11px;letter-spacing:2px;margin-bottom:9px}
+.login-card h1{font-size:29px;line-height:1.25;margin:0 0 9px;color:#78350F}
+.login-subtitle{margin:0;color:#8A7668;font-size:14px}
+.login-form{margin-top:28px}
+.login-form label{font-size:13px;margin:16px 0 7px}
+.login-form input{height:48px;padding:12px 14px;border:1px solid #DDCBB9;border-radius:10px;background:#FFFEFC}
+.login-form input:focus{outline:3px solid rgba(193,106,59,.16);border-color:#C16A3B}
+.login-submit{width:100%;height:49px;margin-top:25px;border-radius:10px;font-size:15px;letter-spacing:.2px}
+.login-note{border-top:1px solid #F0E7DD;margin-top:26px;padding-top:17px;text-align:center;color:#A18D7D;font-size:12px}
+.flash.success{background:#EAF5EA;color:#28623A;border-color:#C9E4CC}
+@media(max-width:600px){.login-shell{min-height:calc(100vh - 130px);padding:22px 12px}.login-card{padding:32px 24px;border-radius:17px}.login-card h1{font-size:25px}}
+
+
+/* Login layout: center the card and keep feedback aligned with the form */
+body:has(.login-shell) .layout{height:auto;min-height:calc(100vh - 86px);margin-top:68px;overflow:visible}
+body:has(.login-shell) main{width:100%;max-width:none;height:auto;min-height:calc(100vh - 86px);margin:0;padding:0 24px;overflow:visible}
+body:has(.login-shell) .login-shell{min-height:calc(100vh - 150px);padding:30px 16px;align-items:center}
+.login-card{max-width:560px;padding:38px 42px}
+.login-alert{width:100%;margin:0 0 24px;padding:12px 15px;border-radius:10px;font-size:14px;line-height:1.45}
+.login-alert.error{background:#FCEBE5;color:#963F2B;border-color:#F0CFC1}
+.login-alert.success{background:#EAF5EA;color:#28623A;border-color:#C9E4CC}
+.login-form input:-webkit-autofill,.login-form input:-webkit-autofill:hover,.login-form input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px #FFFEFC inset;transition:background-color 9999s ease-in-out 0s}
+@media(max-width:600px){body:has(.login-shell) main{padding:0 12px}body:has(.login-shell) .login-shell{min-height:calc(100vh - 130px);padding:20px 0}.login-card{padding:30px 24px}}
